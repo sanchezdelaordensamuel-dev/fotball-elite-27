@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: football-elite-27
+    runtime: node
+    plan: free
+    # dist/ ya viene compilado (servidor con ws incluido): el despliegue no necesita descargar nada
+    buildCommand: node -e "require('fs').accessSync('dist/server.js')"
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
